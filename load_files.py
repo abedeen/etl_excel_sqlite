@@ -118,7 +118,7 @@ def load_to_db(excel_folder_path, file_name):
 
     except Exception as e:
         print(f"[{run_time_str}] Failed to process {file_name}: {e}")
-        raise e
+        #raise e
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

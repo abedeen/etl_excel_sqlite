@@ -8,13 +8,10 @@ load_dotenv()
 
 def parse_backup_date(backup_string: str) -> int:
     # Remove the prefix to isolate the date part (YYYY-MM-DD)
-    date_part = backup_string.replace("DataSet-Backup-", "")
     
     # Parse the string into a datetime object
-    dt = datetime.strptime(date_part, "%Y-%m-%d")
+    return int(backup_string[-10:].replace("-", ""))
     
-    # Format to DDMMYYYY and convert to integer
-    return int(dt.strftime("%d%m%Y"))
  
 def check_target_files_in_subfolders(root_dir):
     # Read the start backup string from environment variables
@@ -48,7 +45,7 @@ def check_target_files_in_subfolders(root_dir):
         # Ensure we are only looking at directories (subfolders)
         if os.path.isdir(subfolder_path):
             if str(entry).startswith("DataSet-Backup-") and parse_backup_date(entry) > start:                    
-                print(f"\nSubfolder: {entry}")
+                print(f"\nSubfolder: {entry} ")
                 print("-" * 40)
                 
                 # Get files and create a lowercase lookup set
@@ -80,4 +77,5 @@ def check_target_files_in_subfolders(root_dir):
 if __name__ == "__main__":
     # Read the archive parent path from the environment variable (falls back to './old_data' if missing)
     archive_parent = os.getenv("ARCHIVE_PARENT", "./old_data")
+    print(archive_parent)
     check_target_files_in_subfolders(archive_parent)
